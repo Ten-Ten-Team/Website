@@ -1,10 +1,10 @@
 ---
+typ: projekt
 headline: "Ein Kachelsystem für ein Kunsthaus im Wandel"
 titel: "Projekttitel"
 auftraggeber: "Kunsthalle Recklinghausen"
 arbeitsfeld: "Editorial Design"
 jahr: 2025
-rang: 9
 layout: A
 titelbild:
   alt: "Kunsthalle Recklinghausen – Titelbild"

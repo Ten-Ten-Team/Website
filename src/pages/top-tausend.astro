@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import Grid from '../components/Grid.astro';
-import { alleProjekte } from '../lib/projekte';
-const projekte = await alleProjekte();
+import { bildpool } from '../lib/projekte';
+const bilder = await bildpool();
 ---
 <Base ansicht="top-tausend" title="Top Tausend">
-  <h1 class="sr-only">Top Tausend – alle Projekte</h1>
-  <Grid projekte={projekte} />
+  <h1 class="sr-only">Top Tausend – alle Bilder</h1>
+  <Grid bilder={bilder} />
 </Base>

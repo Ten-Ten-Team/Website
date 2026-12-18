@@ -1,4 +1,5 @@
 ---
+typ: case-study
 headline: "Headline Projekt 15"
 titel: "Projekttitel"
 auftraggeber: "Auftraggeber 15"

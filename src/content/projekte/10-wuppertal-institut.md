@@ -1,10 +1,10 @@
 ---
+typ: case-study
 headline: "Struktur für ein Forschungsfeld ohne feste Form"
 titel: "Projekttitel"
 auftraggeber: "Wuppertal Institut"
 arbeitsfeld: "Editorial Design"
 jahr: 2025
-rang: 10
 layout: D2
 titelbild:
   alt: "Wuppertal Institut – Titelbild"

@@ -1,28 +1,105 @@
 ---
+// Top Tausend: Pinterest-artiger Bildpool aus allen Bildern der Website.
+// Ohne JS: statisches Spaltenlayout in einer (beim Build) gemischten Reihenfolge.
+// Mit JS: bei jedem Besuch neu gemischt, Masonry-Spalten, Endlos-Scroll.
+// Bilder aus Top-Ten-Projekten tragen ihre Rangnummer.
 import Bild from './Bild.astro';
-import { projektUrl, type Projekt } from '../lib/projekte';
-interface Props { projekte: Projekt[]; }
-const { projekte } = Astro.props;
+import type { PoolBild } from '../lib/projekte';
+interface Props { bilder: PoolBild[]; }
+const { bilder } = Astro.props;
+
+// Build-Zeit-Mischung (deterministisch), gleiche Logik wie im Client
+let seed = 1010;
+const zufall = () => ((seed = (seed * 1103515245 + 12345) % 2 ** 31) / 2 ** 31);
+const gemischt = [...bilder].sort(() => zufall() - 0.5);
 ---
-<ul class="grid">
-  {projekte.map((p, i) => (
-    <li>
-      <a class="kachel" href={projektUrl(p)} data-projekt aria-label={`${p.data.headline} – ${p.data.auftraggeber}`}>
-        <Bild bild={p.data.titelbild} loading={i < 10 ? 'eager' : 'lazy'} />
-        {p.data.rang && <span class="rang marker" aria-label={`Top Ten, Rang ${p.data.rang}`}>{p.data.rang}</span>}
-      </a>
-    </li>
+<div class="pool" data-pool>
+  {gemischt.map((b, i) => (
+    <a class={`kachel ${b.format}`} href={b.url} data-projekt data-pid={b.projekt} aria-label={b.label}>
+      <Bild bild={b} loading={i < 12 ? 'eager' : 'lazy'} />
+      {b.rang && <span class="rang marker" aria-label={`Top Ten, Rang ${b.rang}`}>{b.rang}</span>}
+    </a>
   ))}
-</ul>
+</div>
 
 <style>
-  .grid { display: grid; grid-template-columns: repeat(5, 1fr); padding-bottom: var(--footer-h); }
-  .kachel { position: relative; display: block; aspect-ratio: 288 / 450; overflow: hidden; }
-  .kachel :global(.bild) { transition: transform 0.4s ease; }
+  .pool { columns: 5; column-gap: 0; padding-bottom: var(--footer-h); }
+  .pool.js { columns: auto; display: flex; align-items: flex-start; }
+  .pool :global(.spalte) { flex: 1 1 0; min-width: 0; }
+  .kachel { position: relative; display: block; overflow: hidden; break-inside: avoid; }
+  .kachel.quer { aspect-ratio: 3 / 2; }
+  .kachel.hoch { aspect-ratio: 2 / 3; }
+  .kachel.quadrat { aspect-ratio: 1; }
+  .kachel :global(.bild) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+  .kachel :global(.platzhalter span) { font-size: 12px; }
   .kachel:hover :global(.bild) { transform: scale(1.03); }
   .marker { position: absolute; right: 12px; bottom: 12px; color: var(--weiss); }
 
   @media (max-width: 700px) {
-    .grid { grid-template-columns: repeat(2, 1fr); padding-top: 52px; }
+    .pool { columns: 2; padding-top: 52px; }
   }
 </style>
+
+<script>
+  const pool = document.querySelector<HTMLElement>('[data-pool]');
+  if (pool) {
+    const vorlagen = [...pool.querySelectorAll<HTMLAnchorElement>('.kachel')].map((k) => k.cloneNode(true) as HTMLAnchorElement);
+    const projekte = new Set(vorlagen.map((v) => v.dataset.pid));
+    const hoehe: Record<string, number> = { quer: 2 / 3, hoch: 3 / 2, quadrat: 1 };
+    const mobil = matchMedia('(max-width: 700px)');
+    let spalten: { el: HTMLElement; h: number }[] = [];
+    let zuletzt: string[] = [];
+    let reihe: HTMLAnchorElement[] = [];
+
+    const mische = <T,>(a: T[]) => {
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      return a;
+    };
+
+    // Nächstes Bild: zufällig, aber kein Projekt aus den letzten ~2 Bildreihen
+    const naechstes = () => {
+      if (!reihe.length) reihe = mische(vorlagen.map((v) => v.cloneNode(true) as HTMLAnchorElement));
+      const fenster = Math.min(spalten.length * 2, projekte.size - 1);
+      const sperre = new Set(zuletzt.slice(-fenster));
+      const i = Math.max(0, reihe.findIndex((k) => !sperre.has(k.dataset.pid)));
+      const [k] = reihe.splice(i, 1);
+      zuletzt.push(k.dataset.pid!);
+      if (zuletzt.length > 50) zuletzt = zuletzt.slice(-50);
+      return k;
+    };
+
+    const fuelle = (anzahl: number) => {
+      for (let n = 0; n < anzahl; n++) {
+        const k = naechstes();
+        k.querySelector('img')?.setAttribute('loading', 'lazy');
+        const s = spalten.reduce((a, b) => (b.h < a.h ? b : a)); // kürzeste Spalte
+        s.el.append(k);
+        s.h += hoehe[[...k.classList].find((c) => c in hoehe) ?? 'quer'];
+      }
+    };
+
+    const aufbauen = () => {
+      const n = mobil.matches ? 2 : 5;
+      pool.innerHTML = '';
+      pool.classList.add('js');
+      zuletzt = []; reihe = [];
+      spalten = Array.from({ length: n }, () => {
+        const el = document.createElement('div');
+        el.className = 'spalte';
+        pool.append(el);
+        return { el, h: 0 };
+      });
+      fuelle(n * 6);
+    };
+
+    aufbauen();
+    mobil.addEventListener('change', aufbauen);
+
+    // Endlos-Scroll: nachladen, sobald das Ende in Sicht kommt
+    const nachladen = () => {
+      if (pool.getBoundingClientRect().bottom < innerHeight * 2.5) fuelle(spalten.length * 3);
+    };
+    addEventListener('scroll', nachladen, { passive: true });
+    nachladen();
+  }
+</script>

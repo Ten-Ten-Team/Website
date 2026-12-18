@@ -2,7 +2,7 @@ name: Deploy auf GitHub Pages
 
 on:
   push:
-    branches: [main, claude/amazing-lamport-jr19ox]
+    branches: [main, claude/amazing-lamport-jr19ox, claude/project-thread-h805s1]
   workflow_dispatch:
 
 permissions:

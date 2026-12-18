@@ -1,8 +1,9 @@
 ---
-import type { Projekt } from '../lib/projekte';
+import { rangVon, type Projekt } from "../lib/projekte";
 interface Props { projekt: Projekt; class?: string; }
 const { projekt, class: cls = '' } = Astro.props;
 const d = projekt.data;
+const rang = rangVon(projekt);
 ---
 <div class={`eckdaten ${cls}`}>
   <span class="titel-auftraggeber">
@@ -11,6 +12,6 @@ const d = projekt.data;
   </span>
   <span>{d.arbeitsfeld}</span>
   <span>{d.jahr}</span>
-  {d.rang && <span class="rang" aria-label={`Top Ten, Rang ${d.rang}`}>{d.rang}</span>}
+  {rang && <span class="rang" aria-label={`Top Ten, Rang ${rang}`}>{rang}</span>}
 </div>
 

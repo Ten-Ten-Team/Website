@@ -1,10 +1,10 @@
 ---
+typ: case-study
 headline: "Wenn Kunst über die Zeit hinaus wirkt"
 titel: "Projekttitel"
 auftraggeber: "Judy Chicago"
 arbeitsfeld: "Kampagne"
 jahr: 2025
-rang: 6
 layout: D
 titelbild:
   alt: "Judy Chicago – Titelbild"

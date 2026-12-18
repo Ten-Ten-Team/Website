@@ -1,10 +1,10 @@
 ---
+typ: case-study
 headline: "Eine Marke, die auf dem Feld beginnt"
 titel: "Projekttitel"
 auftraggeber: "Das wilde Feld"
 arbeitsfeld: "Editorial Design"
 jahr: 2025
-rang: 5
 layout: D2
 titelbild:
   alt: "Das wilde Feld – Titelbild"

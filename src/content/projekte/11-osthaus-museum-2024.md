@@ -1,4 +1,5 @@
 ---
+typ: case-study
 headline: "Wie erzählt man ein Museum, das sich neu erfindet?"
 titel: "Projekttitel"
 auftraggeber: "Osthaus Museum"

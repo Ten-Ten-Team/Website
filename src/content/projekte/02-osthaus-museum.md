@@ -1,10 +1,10 @@
 ---
+typ: projekt
 headline: "Wenn eine Sammlung selbst zur Ausstellung wird"
 titel: "Projekttitel"
 auftraggeber: "Osthaus Museum"
 arbeitsfeld: "Editorial Design"
 jahr: 2025
-rang: 2
 layout: B
 titelbild:
   alt: "Osthaus Museum – Titelbild"

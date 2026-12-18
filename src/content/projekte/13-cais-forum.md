@@ -1,4 +1,5 @@
 ---
+typ: projekt
 headline: "Wenn ein Forum zur eigenen Marke wird"
 titel: "Projekttitel"
 auftraggeber: "CAIS Forum"

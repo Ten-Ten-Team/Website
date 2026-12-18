@@ -31,17 +31,24 @@ Top Ten als vertikaler Feed, Top Tausend, Tabellarisch, Info-Overlay, Overlays A
 
 Frames mit Präfix „ALT ·“ = ältere Varianten, nicht umsetzen (zu bestätigen).
 
-## 2. Datenmodell (abgeleitet)
+## 2. Datenmodell (abgeleitet, Stand nach Feedback 18.12.)
+
+Top Tausend = Bildpool: alle Bilder aller Projekte (Titelbild + Bilder), bei jedem Besuch
+zufällig gemischt, Masonry-Spalten, Endlos-Scroll. Gleiches Projekt nicht in direkter Nachbarschaft.
+Bilder aus Top-Ten-Projekten tragen die Rangnummer.
 
 ```yaml
 Projekt:
   slug: string                 # URL, z. B. theater-konstanz-spielzeit-25-26
-  headline: string             # „Spielzeitkampagne für das wichtigste Theater im Siegerland“
+  typ: case-study | projekt    # Case Study = länger, mit Fließtext (Layout D/D2); Projekt = einfach (A/B/C)
+  headline: string             # Pflicht für beide Typen (Tabelle); auf der Projektseite nur bei Case Study
+  # headline-Beispiel:            # „Spielzeitkampagne für das wichtigste Theater im Siegerland“
   titel: string                # kursiv, z. B. „Spielzeit 25/26“
   auftraggeber: string         # „Theater Konstanz“ (mit → Pfeil)
   arbeitsfeld: string          # „Kampagne“, „Editorial Design“, „Kampagne für Kunst & Kultur“
   jahr: number                 # 2025
-  rang: number | null          # 1–10 = Top Ten; null = nur Top Tausend
+  # Top Ten: kein Feld im Projekt, sondern händische Liste src/content/top-ten.json
+  # (10 Slugs in Rang-Reihenfolge, nur Case Studies; Build bricht sonst ab)
   layout: A | B | C | D | D2   # Projektseiten-Variante
   titelbild: Bild              # für Slider + Grid
   bilder: Bild[]               # Projektseite

@@ -1,4 +1,5 @@
 ---
+typ: projekt
 headline: "Headline Projekt 17"
 titel: "Projekttitel"
 auftraggeber: "Auftraggeber 17"

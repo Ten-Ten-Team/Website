@@ -1,10 +1,10 @@
 ---
 import Eckdaten from './Eckdaten.astro';
-import { projektUrl, pfad, type Projekt } from '../lib/projekte';
+import { projektUrl, pfad, rangVon, type Projekt } from '../lib/projekte';
 interface Props { projekte: Projekt[]; }
 // Standard: Jahr absteigend, innerhalb eines Jahres nach Rang
 const projekte = [...Astro.props.projekte].sort((a, b) =>
-  b.data.jahr - a.data.jahr || (a.data.rang ?? 99) - (b.data.rang ?? 99));
+  b.data.jahr - a.data.jahr || (rangVon(a) ?? 99) - (rangVon(b) ?? 99));
 const sortierungen = [
   { key: 'auftraggeber', label: 'Auftraggeber*in' },
   { key: 'arbeitsfeld', label: 'Arbeitsfeld' },

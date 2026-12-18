@@ -1,10 +1,10 @@
 ---
+typ: projekt
 headline: "Handschrift als Erscheinungsbild"
 titel: "Projekttitel"
 auftraggeber: "Søren Aagaard"
 arbeitsfeld: "Branding & Visual Identity"
 jahr: 2025
-rang: 7
 layout: B
 titelbild:
   alt: "Søren Aagaard – Titelbild"

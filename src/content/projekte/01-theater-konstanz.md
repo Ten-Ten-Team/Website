@@ -1,10 +1,10 @@
 ---
+typ: case-study
 headline: "Spielzeitkampagne für das wichtigste Theater im Siegerland"
 titel: "Spielzeit 25/26"
 auftraggeber: "Theater Konstanz"
 arbeitsfeld: "Kampagne"
 jahr: 2025
-rang: 1
 layout: D
 titelbild:
   alt: "Theater Konstanz – Titelbild"

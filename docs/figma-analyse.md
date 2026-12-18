@@ -91,7 +91,7 @@ Offen: Ist „Arbeitsfeld“ eine feste Liste (Filter) oder Freitext? Unterschie
 1. **Webfont-Lizenzen** für ABC Diatype (Dinamo) und Kéroïne – Web-Lizenz vorhanden?
 2. Schriftgrößen-Widersprüche (s. o.) – welche Werte gelten?
 3. Farbwerte als Variablen in Figma anlegen (aktuell keine).
-4. Bilder: Originaldateien in hoher Auflösung (nicht aus Figma exportieren).
+4. Bilder: Figma-Assets sind nicht final. Ein Ablageort für aktuelle und künftige Inhalte wird später festgelegt. Bis dahin nutzt die erste Version Platzhalter.
 5. Newsletter: welcher Anbieter?
 6. „ALT ·“-Frames: verwerfen?
 7. Wer pflegt Inhalte? (Markdown im Repo vs. CMS)

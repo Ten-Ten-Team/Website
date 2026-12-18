@@ -1,0 +1,42 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import '../styles/projekt.css';
+import ViewSwitcher from '../components/ViewSwitcher.astro';
+import InfoNav from '../components/InfoNav.astro';
+import { pfad } from '../lib/projekte';
+
+interface Props {
+  title?: string;
+  ansicht?: 'top-ten' | 'top-tausend' | 'tabellarisch';
+  description?: string;
+  /** Projektseite direkt aufgerufen: ohne Startseiten-Chrome */
+  projektseite?: boolean;
+}
+const { title, ansicht, description = 'Ten Ten Team gestaltet visuelle Kommunikation. Design Studio in Dortmund.', projektseite = false } = Astro.props;
+const fontCss = `
+@font-face{font-family:'ABC Diatype';src:url('${pfad('fonts/ABCDiatype-Regular.woff2')}') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'ABC Diatype';src:url('${pfad('fonts/ABCDiatype-Italic.woff2')}') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Keroine';src:url('${pfad('fonts/Keroine-IntenseLegere.woff2')}') format('woff2');font-weight:400;font-style:normal;font-display:swap}`;
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} – Ten Ten Team` : 'Ten Ten Team – Design Studio'}</title>
+    <meta name="description" content={description} />
+    <style is:inline set:html={fontCss}></style>
+  </head>
+  <body data-ansicht={ansicht}>
+    {!projektseite && ansicht && <ViewSwitcher aktiv={ansicht} />}
+    <main>
+      <slot />
+    </main>
+    {!projektseite && <InfoNav />}
+    <div id="overlay-host"></div>
+    <script>
+      import '../scripts/overlay.ts';
+    </script>
+  </body>
+</html>

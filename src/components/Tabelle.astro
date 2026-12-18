@@ -1,0 +1,88 @@
+---
+import Eckdaten from './Eckdaten.astro';
+import { projektUrl, pfad, type Projekt } from '../lib/projekte';
+interface Props { projekte: Projekt[]; }
+// Standard: Jahr absteigend, innerhalb eines Jahres nach Rang
+const projekte = [...Astro.props.projekte].sort((a, b) =>
+  b.data.jahr - a.data.jahr || (a.data.rang ?? 99) - (b.data.rang ?? 99));
+const sortierungen = [
+  { key: 'auftraggeber', label: 'Auftraggeber*in' },
+  { key: 'arbeitsfeld', label: 'Arbeitsfeld' },
+  { key: 'jahr', label: 'Jahr' },
+];
+---
+<section class="tabelle">
+  <header class="kopf">
+    <h1 class="seitentitel">Tabellarisch</h1>
+    <div class="sortierung" role="group" aria-label="Sortieren nach">
+      {sortierungen.map((s) => (
+        <button type="button" class:list={['pill', { aktiv: s.key === 'jahr' }]} data-sort={s.key}
+                aria-pressed={s.key === 'jahr' ? 'true' : 'false'} data-richtung={s.key === 'jahr' ? 'ab' : 'auf'}>
+          {s.label}
+          <img class="pfeil" src={pfad('ui/sortierpfeil.svg')} width="12" height="12" alt="" />
+        </button>
+      ))}
+    </div>
+  </header>
+  <ol class="zeilen" data-zeilen>
+    {projekte.map((p, i) => (
+      <li data-auftraggeber={p.data.auftraggeber} data-arbeitsfeld={p.data.arbeitsfeld} data-jahr={p.data.jahr} data-index={i}>
+        <a href={projektUrl(p)} data-projekt>
+          <h2 class="display">{p.data.headline}</h2>
+          <Eckdaten projekt={p} />
+        </a>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .tabelle { padding: 34px 0 calc(var(--footer-h) + 60px); }
+  .kopf { position: relative; height: 136px; padding: 0 var(--rand); }
+  .seitentitel {
+    font-family: var(--font-display); font-style: italic; font-weight: 300;
+    font-size: var(--text-seitentitel); line-height: 1;
+  }
+  .sortierung { position: absolute; left: 38.89%; top: 84px; display: flex; gap: 7.2px; } /* 560 / 1440 */
+  .sortierung .pill { border: 0.75px solid var(--schwarz); background: var(--weiss); color: var(--schwarz); }
+  .sortierung .pill.aktiv { background: var(--schwarz); color: var(--weiss); }
+  .pfeil { display: none; }
+  .pill.aktiv .pfeil { display: block; }
+  .pill[data-richtung='auf'] .pfeil { transform: rotate(180deg); }
+
+  .zeilen { list-style: none; margin: 0; padding: 0; }
+  .zeilen li { margin: 0 var(--rand); border-top: var(--linie) solid var(--schwarz); }
+  .zeilen li:last-child { border-bottom: var(--linie) solid var(--schwarz); }
+  .zeilen a { display: block; padding: 20.8px 0 32px; }
+  .zeilen h2 { padding: 0 0 15px; }
+  .zeilen :global(.eckdaten) { padding-left: 0; padding-right: 40px; background: transparent; }
+  .zeilen :global(.eckdaten .rang) { right: 0; }
+  .zeilen a:hover h2 { color: var(--akzent); }
+
+  @media (max-width: 700px) {
+    .tabelle { padding-top: 64px; }
+    .kopf { height: auto; padding-bottom: 20px; }
+    .sortierung { position: static; margin-top: 16px; flex-wrap: wrap; }
+  }
+</style>
+
+<script>
+  const liste = document.querySelector<HTMLOListElement>('[data-zeilen]');
+  const knoepfe = [...document.querySelectorAll<HTMLButtonElement>('[data-sort]')];
+  knoepfe.forEach((k) => k.addEventListener('click', () => {
+    if (!liste) return;
+    const key = k.dataset.sort!;
+    // Erneuter Klick auf aktive Sortierung dreht die Richtung
+    const richtung = k.classList.contains('aktiv') ? (k.dataset.richtung === 'auf' ? 'ab' : 'auf') : (key === 'jahr' ? 'ab' : 'auf');
+    knoepfe.forEach((x) => { x.classList.toggle('aktiv', x === k); x.setAttribute('aria-pressed', String(x === k)); });
+    k.dataset.richtung = richtung;
+    const faktor = richtung === 'auf' ? 1 : -1;
+    const zeilen = [...liste.children] as HTMLElement[];
+    zeilen.sort((a, b) => {
+      const va = a.dataset[key]!, vb = b.dataset[key]!;
+      const c = key === 'jahr' ? Number(va) - Number(vb) : va.localeCompare(vb, 'de');
+      return c * faktor || Number(a.dataset.index) - Number(b.dataset.index);
+    });
+    liste.append(...zeilen);
+  }));
+</script>

@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjektSeite from '../../components/ProjektSeite.astro';
+import { alleProjekte, slugVon, type Projekt } from '../../lib/projekte';
+
+export async function getStaticPaths() {
+  return (await alleProjekte()).map((projekt) => ({ params: { slug: slugVon(projekt) }, props: { projekt } }));
+}
+const { projekt } = Astro.props as { projekt: Projekt };
+---
+<Base title={projekt.data.headline} description={`${projekt.data.titel} → ${projekt.data.auftraggeber}, ${projekt.data.arbeitsfeld}, ${projekt.data.jahr}`} projektseite>
+  <ProjektSeite projekt={projekt} />
+</Base>

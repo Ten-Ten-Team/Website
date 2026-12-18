@@ -1,0 +1,16 @@
+---
+import type { Projekt } from '../lib/projekte';
+interface Props { projekt: Projekt; class?: string; }
+const { projekt, class: cls = '' } = Astro.props;
+const d = projekt.data;
+---
+<div class={`eckdaten ${cls}`}>
+  <span class="titel-auftraggeber">
+    <span class="kursiv">{d.titel}</span>
+    <span>→ {d.auftraggeber}</span>
+  </span>
+  <span>{d.arbeitsfeld}</span>
+  <span>{d.jahr}</span>
+  {d.rang && <span class="rang" aria-label={`Top Ten, Rang ${d.rang}`}>{d.rang}</span>}
+</div>
+

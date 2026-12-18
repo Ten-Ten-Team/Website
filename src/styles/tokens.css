@@ -1,0 +1,51 @@
+/* Design-Tokens aus Figma „TTT Bildfokus – reduziert“.
+   Bei Widersprüchen gelten vorerst die Figma-Variablen (siehe docs/figma-analyse.md). */
+
+/* @font-face: siehe src/layouts/Base.astro (Pfad hängt vom base-Pfad ab) */
+
+:root {
+  /* Schriften */
+  --font-text: 'ABC Diatype', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-display: 'Keroine', 'Times New Roman', Times, serif;
+
+  /* Textformate (Figma-Variablen) */
+  --text-standard: 22px;          /* Text/Standard, Standard Kursiv, Auftraggeber */
+  --lh-standard: 30px;
+  --text-navigation: 18.75px;     /* Text/Navigation */
+  --text-rang: 17px;              /* Text/Rang */
+  --text-display: 40px;           /* Headline/Display Leicht */
+  --lh-display: 48px;
+  --text-seitentitel: 96px;       /* „Tabellarisch“ */
+
+  /* Farben */
+  --schwarz: #000;
+  --weiss: #fff;
+  --text: #0d0d0d;
+  --akzent: #ff0000;              /* aktive Ansicht */
+  --abdunklung: rgb(0 0 0 / 0.75);
+
+  /* Maße */
+  --rand: 27px;                   /* Seitenrand */
+  --spalte: 81px;                 /* Abstand Eckdaten-Spalten */
+  --footer-h: 74px;
+  --pill-h: 27.6px;
+  --pill-radius: 13.8px;
+  --overlay-streifen: 99px;       /* Abdunklung links neben Projektseite */
+  --eckdaten-h: 44px;
+  --linie: 0.75px;
+}
+
+@media (max-width: 700px) {
+  :root {
+    --text-standard: 18px;
+    --lh-standard: 24px;
+    --text-navigation: 16px;
+    --text-display: 28px;
+    --lh-display: 34px;
+    --text-seitentitel: 56px;
+    --rand: 16px;
+    --spalte: 16px;
+    --footer-h: 56px;
+    --overlay-streifen: 0px;
+  }
+}

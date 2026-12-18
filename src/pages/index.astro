@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import Slider from '../components/Slider.astro';
+import { topTen } from '../lib/projekte';
+const projekte = await topTen();
+---
+<Base ansicht="top-ten">
+  <h1 class="sr-only">Ten Ten Team – Top Ten</h1>
+  <Slider projekte={projekte} />
+</Base>

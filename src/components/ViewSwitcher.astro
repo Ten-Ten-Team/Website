@@ -1,0 +1,36 @@
+---
+import { pfad } from '../lib/projekte';
+interface Props { aktiv: 'top-ten' | 'top-tausend' | 'tabellarisch'; }
+const { aktiv } = Astro.props;
+const optionen = [
+  { id: 'top-ten', label: 'Top Ten', href: pfad('') },
+  { id: 'top-tausend', label: 'Top Tausend', href: pfad('top-tausend/') },
+  { id: 'tabellarisch', label: 'Tabellarisch', href: pfad('tabellarisch/') },
+] as const;
+// Tabellarisch: Pills schwarz auf weiß (Figma 303:228), sonst weiß auf Bild
+const variante = aktiv === 'tabellarisch' ? 'dunkel' : 'hell';
+---
+<nav class={`view-switcher ${variante}`} aria-label="Ansicht">
+  {optionen.map((o) => (
+    <a class:list={['pill', { aktiv: o.id === aktiv }]} href={o.href} aria-current={o.id === aktiv ? 'page' : undefined}>
+      {o.label}
+    </a>
+  ))}
+</nav>
+
+<style>
+  .view-switcher {
+    position: fixed; z-index: 20; top: 33.2px; right: 27px;
+    display: flex; flex-direction: column; gap: 7.2px; width: 193px;
+  }
+  .pill { width: 100%; }
+  .hell .pill { background: var(--weiss); color: var(--schwarz); }
+  .dunkel .pill { background: var(--schwarz); color: var(--weiss); }
+  .pill.aktiv { background: var(--akzent); color: var(--schwarz); }
+  .pill:hover:not(.aktiv) { background: var(--akzent); color: var(--schwarz); }
+
+  @media (max-width: 700px) {
+    .view-switcher { top: 12px; left: var(--rand); right: var(--rand); width: auto; flex-direction: row; gap: 6px; }
+    .pill { width: auto; flex: 1; justify-content: center; padding: 0 8px; border: 0.75px solid var(--schwarz); }
+  }
+</style>

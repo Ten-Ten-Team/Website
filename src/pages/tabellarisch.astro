@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import Tabelle from '../components/Tabelle.astro';
+import { alleProjekte } from '../lib/projekte';
+const projekte = await alleProjekte();
+---
+<Base ansicht="tabellarisch" title="Tabellarisch">
+  <Tabelle projekte={projekte} />
+</Base>

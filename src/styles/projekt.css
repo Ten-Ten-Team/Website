@@ -1,0 +1,93 @@
+/* Projektseite + Eckdaten: global, da Overlays per fetch in jede Ansicht geladen werden. */
+
+/* Eckdaten.astro */
+  .eckdaten {
+    position: relative; display: flex; align-items: baseline; gap: var(--spalte);
+    min-height: var(--eckdaten-h); padding: 6.5px calc(var(--rand) + 40px) 0 var(--rand);
+    background: var(--weiss); white-space: nowrap;
+  }
+  .eckdaten .titel-auftraggeber { display: flex; gap: var(--rand); }
+  .eckdaten .rang { position: absolute; right: var(--rand); top: 9px; }
+
+  @media (max-width: 700px) {
+    .eckdaten { flex-wrap: wrap; column-gap: 12px; row-gap: 0; white-space: normal; padding-bottom: 8px; }
+    .eckdaten .titel-auftraggeber { flex-wrap: wrap; column-gap: 12px; width: 100%; }
+  }
+
+/* ProjektSeite.astro */
+  .projekt-overlay {
+    position: fixed; inset: 0; z-index: 50;
+    display: grid; grid-template-columns: var(--overlay-streifen) 1fr;
+  }
+  .projekt-overlay .abdunklung { background: var(--abdunklung); }
+  .projekt-overlay .schliessen { position: absolute; left: 26px; top: 36px; z-index: 2; }
+  .projekt-overlay .schliessen img { display: block; }
+  .projekt-overlay .seite { position: relative; background: var(--weiss); height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
+  .projekt-overlay .seite.scroll { overflow-y: auto; display: block; }
+
+  .projekt-overlay .buehne { flex: 1; min-height: 0; display: grid; }
+  .projekt-overlay .buehne .bild { width: 100%; height: 100%; }
+  .projekt-overlay .eckdaten-fuss { flex: 0 0 var(--eckdaten-h); }
+
+  /* B: Spalte 446 px mit Kreisbild, rechts großes Bild */
+  .projekt-overlay .buehne.b { grid-template-columns: 33.26% 1fr; }
+  .projekt-overlay .b .spalte { position: relative; }
+  .projekt-overlay .b .kreis { position: absolute; left: 6.5%; bottom: 3%; width: 87%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; }
+
+  /* C: Mosaik 895 + 446 (2 übereinander) */
+  .projekt-overlay .buehne.c { grid-template-columns: 66.74% 1fr; grid-template-rows: 1fr 1fr; }
+  .projekt-overlay .c .gross { grid-row: 1 / 3; }
+
+  /* D: Case Study */
+  .projekt-overlay .hero { height: calc(100vh - var(--eckdaten-h) - 2 * var(--lh-display)); min-height: 400px; }
+  .projekt-overlay .headline { padding: 6px var(--rand) 0; }
+  .projekt-overlay .eckdaten-inline { margin-bottom: 0; }
+  .projekt-overlay .paar { display: grid; grid-template-columns: 1fr 1fr; height: 66vw; max-height: 900px; }
+  .projekt-overlay .text { padding: 60px var(--rand) 90px; max-width: calc(50% + var(--rand)); hyphens: auto; }
+  .projekt-overlay .text p + p { margin-top: var(--lh-standard); }
+  .projekt-overlay .reihe { display: grid; grid-template-columns: repeat(3, 1fr); height: 33.5vw; max-height: 450px; }
+  .projekt-overlay .voll { height: 68.6vw; max-height: 920px; }
+  .projekt-overlay .case .bild { height: 100%; }
+
+  /* D2: offenes Raster 12 Spalten */
+  .projekt-overlay .offen { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--rand); padding: var(--rand); }
+  .projekt-overlay .offen > div { min-height: 0; }
+  .projekt-overlay .o1 { grid-column: 1 / 8; aspect-ratio: 4 / 3; }
+  .projekt-overlay .o2 { grid-column: 8 / 13; align-self: end; aspect-ratio: 3 / 4; }
+  .projekt-overlay .offen .text { grid-column: 1 / 7; max-width: none; padding: 40px 0; }
+  .projekt-overlay .o3 { grid-column: 7 / 13; aspect-ratio: 3 / 2; }
+  .projekt-overlay .o4 { grid-column: 2 / 6; aspect-ratio: 3 / 4; }
+  .projekt-overlay .o5 { grid-column: 6 / 13; aspect-ratio: 4 / 3; align-self: center; }
+  .projekt-overlay .o6 { grid-column: 1 / 13; aspect-ratio: 16 / 9; }
+
+  .projekt-overlay .credits { display: grid; grid-template-columns: repeat(3, 1fr); padding: 40px var(--rand) 60px; margin: 0; }
+  .projekt-overlay .credits dd { margin: 0; }
+
+  @media (max-width: 700px) {
+    .projekt-overlay { grid-template-columns: 1fr; }
+    .projekt-overlay .abdunklung { display: none; }
+    .projekt-overlay .schliessen { left: 12px; top: 12px; }
+    .projekt-overlay .seite { overflow-y: auto; display: block; }
+    .projekt-overlay .buehne { height: auto; }
+    .projekt-overlay .buehne.a { height: calc(100dvh - 100px); }
+    .projekt-overlay .buehne.b, .projekt-overlay .buehne.c { grid-template-columns: 1fr; grid-template-rows: none; }
+    .projekt-overlay .b .spalte { order: 2; aspect-ratio: 1; }
+    .projekt-overlay .b .kreis { position: static; width: 70%; margin: 20px auto; }
+    .projekt-overlay .b .gross, .projekt-overlay .c .gross, .projekt-overlay .c .oben, .projekt-overlay .c .unten { aspect-ratio: 402 / 500; grid-row: auto; }
+    .projekt-overlay .hero { height: 70vh; min-height: 0; }
+    .projekt-overlay .paar, .projekt-overlay .reihe { grid-template-columns: 1fr; height: auto; max-height: none; }
+    .projekt-overlay .paar > *, .projekt-overlay .reihe > *, .projekt-overlay .voll { aspect-ratio: 402 / 500; height: auto; }
+    .projekt-overlay .text { max-width: none; padding: 30px var(--rand); }
+    .projekt-overlay .offen { grid-template-columns: 1fr; }
+    .projekt-overlay .offen > div { grid-column: 1 / -1 !important; }
+    .projekt-overlay .credits { grid-template-columns: 1fr; gap: 16px; }
+  }
+
+/* Bild.astro */
+  .bild { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .platzhalter {
+    background: var(--ton);
+    display: flex; align-items: flex-end;
+    padding: 12px; color: rgb(0 0 0 / 0.45);
+    font-size: 13px; line-height: 1.2;
+  }

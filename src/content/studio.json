@@ -1,0 +1,25 @@
+[
+  {
+    "id": "studio",
+    "adresse": ["Hoher Wall 15", "44137 Dortmund"],
+    "email": "info@tenten.team",
+    "telefon": "+49 (0)231 86427166",
+    "team": ["Ina Bunge", "Caroline Villis", "Jonas Herfurth", "Maria Knaub"],
+    "text": [
+      "Ten Ten Team gestaltet visuelle Kommunikation. Passgenau und mit Liebe zum Detail. Unser Anspruch an eigenständige und nachhaltige visuelle Lösungen eint uns. Typografie ist hierbei ein wichtiges Werkzeug, der Inhalt die treibende Kraft. So entstehen Konzepte, die sich bedarfsgerecht im Spannungsfeld zwischen Information und Emotion verorten. Es entsteht gute Gestaltung.",
+      "Diese ist für Ten Ten Team interdisziplinär und medienunabhängig. Wir gestalten visuelle Sprachen, die stringent und wiedererkennbar in verschiedenen Kanälen funktionieren, egal ob analog oder digital, statisch oder bewegt, zweidimensional oder im Raum. Eine konsequente Art Direction ist hierzu entscheidend. Bis ins Detail durchkonzipierte und eindeutige visuelle Konzepte sind für Ten Ten Team bestimmend für erfolgreiche Designprojekte."
+    ],
+    "auftraggeber": [
+      "11 Freunde", "Aderhold Legal", "Apollo-Theater Siegen", "Dortmund Kreativ – Stabsstelle Kreativquartiere Dortmund",
+      "Dortmunder Kunstverein", "Dortmunder U", "doxs! dokumentarfilme für kinder und jugendliche", "Fachhochschule Dortmund",
+      "gestalten Verlag", "GU Verlag", "Gustav-Lübcke-Museum", "Hartware MedienKunstVerein", "Hoesch Museum",
+      "Internationales Frauen Film Fest Dortmund+Köln", "Kulturbüro Dortmund", "Kulturkreis der Deutschen Wirtschaft im BDI",
+      "Kultur Ruhr", "Kunsthalle Recklinghausen", "Kunst im öffentlichen Raum – Stadt Dortmund", "mare Verlag",
+      "Medienwerk.NRW", "Museum Ostwall", "Neven Subotic Stiftung", "Netzwerk Filmkultur NRW", "Pinakotheken München",
+      "Reporter ohne Grenzen", "RMP", "SINAI", "SoLebIch", "Technische Universität Dortmund", "Theater im Depot",
+      "TU Dortmund", "Villa Stuck", "Wuppertal Institut", "ZKfN – Zentrum Klimaforschung Niedersachsen"
+    ],
+    "newsletter": "#newsletter",
+    "impressum": "#impressum"
+  }
+]

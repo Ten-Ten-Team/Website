@@ -1,0 +1,28 @@
+---
+import Bild from './Bild.astro';
+import { projektUrl, type Projekt } from '../lib/projekte';
+interface Props { projekte: Projekt[]; }
+const { projekte } = Astro.props;
+---
+<ul class="grid">
+  {projekte.map((p, i) => (
+    <li>
+      <a class="kachel" href={projektUrl(p)} data-projekt aria-label={`${p.data.headline} – ${p.data.auftraggeber}`}>
+        <Bild bild={p.data.titelbild} loading={i < 10 ? 'eager' : 'lazy'} />
+        {p.data.rang && <span class="rang marker" aria-label={`Top Ten, Rang ${p.data.rang}`}>{p.data.rang}</span>}
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); padding-bottom: var(--footer-h); }
+  .kachel { position: relative; display: block; aspect-ratio: 288 / 450; overflow: hidden; }
+  .kachel :global(.bild) { transition: transform 0.4s ease; }
+  .kachel:hover :global(.bild) { transform: scale(1.03); }
+  .marker { position: absolute; right: 12px; bottom: 12px; color: var(--weiss); }
+
+  @media (max-width: 700px) {
+    .grid { grid-template-columns: repeat(2, 1fr); padding-top: 52px; }
+  }
+</style>

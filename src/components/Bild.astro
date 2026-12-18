@@ -1,0 +1,14 @@
+---
+// Bild oder Platzhalter (solange Assets nicht final sind).
+import type { Bild } from '../lib/projekte';
+import { pfad } from '../lib/projekte';
+interface Props { bild: Bild; class?: string; loading?: 'lazy' | 'eager'; }
+const { bild, class: cls = '', loading = 'lazy' } = Astro.props;
+// Grautöne wie in den Figma-Platzhaltern, stabil je Alt-Text
+const toene = ['#dbdbdb', '#b8b8b8', '#ccc', '#a8a8a8', '#e6e6e6', '#c2c2c2', '#9e9e9e', '#d6d6d6', '#b3b3b3', '#c7c7c7'];
+const ton = toene[[...bild.alt].reduce((s, c) => s + c.charCodeAt(0), 0) % toene.length];
+---
+{bild.src
+  ? <img class={`bild ${cls}`} src={bild.src.startsWith('http') ? bild.src : pfad(bild.src)} alt={bild.alt} loading={loading} decoding="async" />
+  : <div class={`bild platzhalter ${cls}`} style={`--ton:${ton}`} role="img" aria-label={bild.alt}><span>{bild.alt}</span></div>}
+

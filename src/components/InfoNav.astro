@@ -1,0 +1,98 @@
+---
+import { pfad, studio } from '../lib/projekte';
+const s = await studio();
+---
+<footer class="info-nav">
+  <button class="leiste" type="button" aria-expanded="false" aria-controls="info-panel" data-info-toggle>
+    <span>Ten Ten Team</span>
+    <span class="mitte">Design Studio</span>
+    <img class="info-icon" src={pfad('ui/info.svg')} width="28" height="28" alt="Info öffnen" />
+  </button>
+</footer>
+
+<div class="info-overlay" id="info-panel" hidden>
+  <button class="abdunklung" type="button" data-info-toggle aria-label="Info schließen"></button>
+  <section class="panel" aria-label="Über Ten Ten Team">
+    <button class="leiste" type="button" data-info-toggle aria-label="Info schließen">
+      <span>Ten Ten Team</span>
+      <span class="mitte">Design Studio</span>
+      <img class="info-icon" src={pfad('ui/info.svg')} width="28" height="28" alt="" />
+    </button>
+    <div class="inhalt">
+      <div class="links">
+        <address>
+          {s.adresse.map((z) => <p>{z}</p>)}
+          <p><a href={`mailto:${s.email}`}>{s.email}</a></p>
+          <p><a href={`tel:${s.telefon.replace(/[^\d+]/g, '')}`}>{s.telefon}</a></p>
+        </address>
+        <ul class="team">{s.team.map((n) => <li>{n}</li>)}</ul>
+        <a class="newsletter" href={s.newsletter}>
+          <img src={pfad('ui/newsletter-vogel.png')} width="218" height="158" alt="Newsletter abonnieren" />
+        </a>
+      </div>
+      <div class="rechts">
+        {s.text.map((t) => <p class="absatz">{t}</p>)}
+        <p class="absatz">Auszug Auftraggeber*innen:</p>
+        <ul class="auftraggeber">{s.auftraggeber.map((a) => <li>{a}</li>)}</ul>
+      </div>
+      <div class="fuss">
+        <img class="logo" src={pfad('ui/newsletter-logo.svg')} width="144" height="151" alt="" />
+        <a class="impressum" href={s.impressum}>Impressum &amp; DSGVO</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .leiste {
+    position: relative; display: block; width: 100%; height: var(--footer-h);
+    background: var(--weiss); color: var(--text); text-align: left;
+  }
+  .leiste > * { position: absolute; top: 50%; transform: translateY(-50%); }
+  .leiste > :first-child { left: var(--rand); }
+  .mitte { left: 44.19%; }          /* 636 / 1440 */
+  .info-icon { left: 85.94%; display: block; } /* 1237.5 / 1440 */
+  .info-nav { position: fixed; z-index: 15; left: 0; right: 0; bottom: 0; }
+
+  .info-overlay { position: fixed; inset: 0; z-index: 40; display: grid; grid-template-rows: 99px 1fr; }
+  .info-overlay[hidden] { display: none; }
+  .abdunklung { background: var(--abdunklung); width: 100%; }
+  .panel { background: var(--weiss); overflow-y: auto; }
+  .inhalt {
+    display: grid; grid-template-columns: 411px minmax(0, 920px); column-gap: 0;
+    padding: 34px var(--rand) 40px;
+  }
+  .links { display: flex; flex-direction: column; gap: 94px; }
+  address { font-style: normal; }
+  .newsletter img { margin-left: calc(-1 * var(--rand)); display: block; }
+  .absatz { margin-bottom: 30px; hyphens: auto; max-width: 830px; }
+  .auftraggeber { columns: 3; column-gap: 0; margin-top: 16px; }
+  .auftraggeber li { break-inside: avoid; padding-right: 20px; }
+  .fuss { grid-column: 1 / -1; display: grid; grid-template-columns: 411px 1fr; align-items: end; margin-top: 200px; }
+  .impressum { border-bottom: var(--linie) solid var(--schwarz); justify-self: start; }
+
+  @media (max-width: 700px) {
+    .mitte { left: calc(var(--rand) + 7.2em); }
+    .info-icon { left: auto; right: var(--rand); }
+    .info-overlay { grid-template-rows: 0 1fr; }
+    .inhalt { grid-template-columns: 1fr; row-gap: 40px; }
+    .links { gap: 30px; }
+    .auftraggeber { columns: 1; }
+    .fuss { grid-template-columns: 1fr; gap: 20px; margin-top: 40px; }
+  }
+</style>
+
+<script>
+  const panel = document.getElementById('info-panel')!;
+  const oeffner = document.querySelector<HTMLButtonElement>('.info-nav [data-info-toggle]')!;
+  function setze(offen: boolean) {
+    panel.hidden = !offen;
+    oeffner.setAttribute('aria-expanded', String(offen));
+    document.body.classList.toggle('gesperrt', offen);
+    if (offen) panel.querySelector<HTMLElement>('.panel .leiste')?.focus();
+    else oeffner.focus();
+  }
+  document.querySelectorAll('[data-info-toggle]').forEach((b) =>
+    b.addEventListener('click', () => setze(panel.hidden)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) setze(false); });
+</script>

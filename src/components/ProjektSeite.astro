@@ -1,0 +1,69 @@
+---
+// Projektseite als Overlay: Abdunklung links (99 px) + Seite (1341 px).
+import Eckdaten from './Eckdaten.astro';
+import Bild from './Bild.astro';
+import { pfad, type Projekt } from '../lib/projekte';
+import { render } from 'astro:content';
+interface Props { projekt: Projekt; }
+const { projekt } = Astro.props;
+const d = projekt.data;
+const b = (i: number) => d.bilder[i] ?? d.titelbild;
+const { Content } = await render(projekt);
+const scroll = d.layout === 'D' || d.layout === 'D2';
+---
+<div class={`projekt-overlay layout-${d.layout}`} role="dialog" aria-modal="true" aria-label={d.headline} data-projekt-overlay>
+  <a class="abdunklung" href={pfad('')} data-schliessen tabindex="-1" aria-hidden="true"></a>
+  <a class="schliessen" href={pfad('')} data-schliessen aria-label="Projekt schließen">
+    <img src={pfad('ui/schliessen.svg')} width="48" height="48" alt="" />
+  </a>
+  <article class:list={['seite', { scroll }]}>
+    {d.layout === 'A' && (
+      <div class="buehne a"><Bild bild={d.titelbild} loading="eager" /></div>
+    )}
+    {d.layout === 'B' && (
+      <div class="buehne b">
+        <div class="spalte"><div class="kreis"><Bild bild={b(0)} /></div></div>
+        <div class="gross"><Bild bild={d.titelbild} loading="eager" /></div>
+      </div>
+    )}
+    {d.layout === 'C' && (
+      <div class="buehne c">
+        <div class="gross"><Bild bild={d.titelbild} loading="eager" /></div>
+        <div class="oben"><Bild bild={b(0)} /></div>
+        <div class="unten"><Bild bild={b(1)} /></div>
+      </div>
+    )}
+    {scroll && (
+      <>
+        <div class="hero"><Bild bild={d.titelbild} loading="eager" /></div>
+        <h1 class="display headline">{d.headline}</h1>
+      </>
+    )}
+    <Eckdaten projekt={projekt} class={scroll ? 'eckdaten-inline' : 'eckdaten-fuss'} />
+    {d.layout === 'D' && (
+      <div class="case">
+        <div class="paar"><Bild bild={b(0)} /><Bild bild={b(1)} /></div>
+        <div class="text"><Content /></div>
+        <div class="reihe"><Bild bild={b(2)} /><Bild bild={b(3)} /><Bild bild={b(4)} /></div>
+        <div class="voll"><Bild bild={b(5)} /></div>
+      </div>
+    )}
+    {d.layout === 'D2' && (
+      <div class="case offen">
+        <div class="o1"><Bild bild={b(0)} /></div>
+        <div class="o2"><Bild bild={b(1)} /></div>
+        <div class="text"><Content /></div>
+        <div class="o3"><Bild bild={b(2)} /></div>
+        <div class="o4"><Bild bild={b(3)} /></div>
+        <div class="o5"><Bild bild={b(4)} /></div>
+        <div class="o6"><Bild bild={b(5)} /></div>
+      </div>
+    )}
+    {scroll && d.credits.length > 0 && (
+      <dl class="credits">
+        {d.credits.map((c) => <div><dt>{c.rolle}</dt><dd>{c.name}</dd></div>)}
+      </dl>
+    )}
+  </article>
+</div>
+

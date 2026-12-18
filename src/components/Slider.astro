@@ -1,0 +1,99 @@
+---
+import Bild from './Bild.astro';
+import { projektUrl, pfad, type Projekt } from '../lib/projekte';
+interface Props { projekte: Projekt[]; }
+const { projekte } = Astro.props;
+---
+<section class="slider" aria-roledescription="Karussell" aria-label="Top Ten">
+  <div class="spur" data-spur tabindex="0">
+    {projekte.map((p, i) => (
+      <a class={`slide ${p.data.titelbild.format}`} href={projektUrl(p)} data-projekt
+         aria-label={`${i + 1} von ${projekte.length}: ${p.data.headline}`}>
+        <Bild bild={p.data.titelbild} loading={i < 2 ? 'eager' : 'lazy'} />
+      </a>
+    ))}
+  </div>
+  <div class="zaehler">
+    <button type="button" data-zurueck aria-label="Vorheriges Projekt">
+      <img src={pfad('ui/pfeil-links.svg')} width="28" height="28" alt="" />
+    </button>
+    <span class="pill" aria-live="polite"><span data-nr>1</span><span class="trenner">/</span><span>{projekte.length}</span></span>
+    <button type="button" data-weiter aria-label="Nächstes Projekt">
+      <img src={pfad('ui/pfeil-rechts.svg')} width="28" height="28" alt="" />
+    </button>
+  </div>
+</section>
+
+<style>
+  .slider { position: relative; height: 100vh; height: 100dvh; background: var(--schwarz); overflow: hidden; }
+  .spur {
+    display: flex; height: 100%;
+    overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+    padding-left: 12.5vw; scroll-padding-left: 12.5vw; /* 180 / 1440 */
+    scrollbar-width: none;
+  }
+  .spur::-webkit-scrollbar { display: none; }
+  .slide { flex: 0 0 auto; height: 100%; scroll-snap-align: start; }
+  .slide.quer, .slide.quadrat { width: 75vw; }   /* 1080 / 1440 */
+  .slide.hoch { width: 41.667vw; }                /* 600 / 1440 */
+  .slide:last-child { margin-right: 12.5vw; }
+
+  .zaehler {
+    position: absolute; left: 85.94%; bottom: 82px; width: 175.5px; height: 47px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .zaehler button img { display: block; }
+  .zaehler .pill { background: var(--weiss); border-radius: 100px; }
+
+  @media (max-width: 700px) {
+    .slider { height: auto; overflow: visible; background: var(--weiss); padding-top: 52px; padding-bottom: var(--footer-h); }
+    .spur { flex-direction: column; overflow: visible; padding-left: 0; scroll-snap-type: none; }
+    .slide, .slide.quer, .slide.hoch, .slide.quadrat { width: 100%; height: auto; }
+    .slide.quer { aspect-ratio: 402 / 300; }
+    .slide.hoch { aspect-ratio: 402 / 520; }
+    .slide.quadrat { aspect-ratio: 1; }
+    .slide:last-child { margin-right: 0; }
+    .zaehler {
+      position: fixed; left: auto; right: 10px; bottom: calc(var(--footer-h) + 12px);
+      width: auto; height: auto; flex-direction: column; gap: 6px;
+    }
+    .zaehler button img { transform: rotate(90deg); }
+    .zaehler .pill { flex-direction: column; height: auto; padding: 8px 6px; gap: 2px; }
+    .trenner { transform: rotate(90deg); }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.slider').forEach((slider) => {
+    const spur = slider.querySelector<HTMLElement>('[data-spur]')!;
+    const slides = [...spur.querySelectorAll<HTMLElement>('.slide')];
+    const nr = slider.querySelector<HTMLElement>('[data-nr]')!;
+    const mobil = () => matchMedia('(max-width: 700px)').matches;
+    let aktuell = 0;
+
+    // Aktuelles Slide: letztes, dessen Anfang die Lesekante passiert hat
+    const aktualisiere = () => {
+      const m = mobil();
+      const kante = m ? innerHeight * 0.4 : spur.getBoundingClientRect().left + innerWidth * 0.125 + 2;
+      let i = 0;
+      slides.forEach((s, k) => { const r = s.getBoundingClientRect(); if ((m ? r.top : r.left) <= kante) i = k; });
+      aktuell = i;
+      nr.textContent = String(i + 1);
+    };
+    spur.addEventListener('scroll', aktualisiere, { passive: true });
+    addEventListener('scroll', aktualisiere, { passive: true });
+    aktualisiere();
+
+    const gehe = (i: number) => {
+      aktuell = (i + slides.length) % slides.length;
+      if (mobil()) slides[aktuell].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      else spur.scrollTo({ left: slides[aktuell].offsetLeft - slides[0].offsetLeft });
+    };
+    slider.querySelector('[data-zurueck]')!.addEventListener('click', () => gehe(aktuell - 1));
+    slider.querySelector('[data-weiter]')!.addEventListener('click', () => gehe(aktuell + 1));
+    spur.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); gehe(aktuell + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); gehe(aktuell - 1); }
+    });
+  });
+</script>

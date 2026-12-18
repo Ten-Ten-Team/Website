@@ -1,13 +1,14 @@
 ---
 typ: case-study
-headline: "Headline SINAI (Platzhalter)"
-titel: "Projekttitel"
-auftraggeber: "SINAI"
+headline: "Eine Landschaft des beweglichen Denkens"
+titel: "SINAI Magazin"
+auftraggeber: "SINAI Landschaftsarchitekten"
 arbeitsfeld: "Editorial"
 jahr: 2025
 layout: D2
 titelbild:
-  alt: "SINAI – Titelbild"
+  src: "https://tenten.team/wp-content/uploads/2025/01/TenTenTeam_SINAI_Titelbild-1.jpg"
+  alt: "SINAI – SINAI Magazin"
   format: quer
 bilder:
   - alt: "SINAI – Bild 1"
@@ -27,4 +28,4 @@ credits:
     name: "Ten Ten Team"
 ---
 
-Platzhaltertext für die Case Study SINAI. Texte und Bilder folgen von tenten.team.
+Zum Jubiläum des Büros SINAI ist ein Magazin entstanden, das Haltung und Denkweise des Büros aufgreift. Layout, Typografie und Bildsprache verbinden bisherige Wege mit künftigen Entwicklungen und laden zum assoziativen Lesen ein.

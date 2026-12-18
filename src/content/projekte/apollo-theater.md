@@ -1,13 +1,14 @@
 ---
 typ: case-study
-headline: "Headline Apollo Theater (Platzhalter)"
-titel: "Projekttitel"
-auftraggeber: "Apollo Theater"
+headline: "Siegen mit Ironie und Sympathie"
+titel: "Kampagne Spielzeit 2023/24"
+auftraggeber: "Apollo Theater Siegen"
 arbeitsfeld: "Branding & Poster"
-jahr: 2025
+jahr: 2023
 layout: D2
 titelbild:
-  alt: "Apollo Theater – Titelbild"
+  src: "https://tenten.team/wp-content/uploads/2023/10/ATS-2304_Website-Thumbnail.gif"
+  alt: "Apollo Theater – Kampagne Spielzeit 2023/24"
   format: quer
 bilder:
   - alt: "Apollo Theater – Bild 1"
@@ -25,6 +26,8 @@ bilder:
 credits:
   - rolle: "Konzept & Gestaltung"
     name: "Ten Ten Team"
+  - rolle: "Fotografie"
+    name: "Wladislaw Scheinmeier"
 ---
 
-Platzhaltertext für die Case Study Apollo Theater. Texte und Bilder folgen von tenten.team.
+Die Spielzeitkampagne des Apollo-Theaters greift die Eigenheiten der Region Siegen mit Ironie und Sympathie auf. Wahrzeichen der Stadt und ihrer Umgebung bilden die fotografische Grundlage.

@@ -1,6 +1,6 @@
 ---
 typ: case-study
-headline: "Headline Offen (Platzhalter)"
+headline: "Headline Offen "
 titel: "Projekttitel"
 auftraggeber: "Offen"
 arbeitsfeld: "Digital"

@@ -1,13 +1,14 @@
 ---
 typ: case-study
-headline: "Headline Reckli (Platzhalter)"
-titel: "Projekttitel"
-auftraggeber: "Reckli"
+headline: "Strukturmatrizen zwischen Handwerk und Technik"
+titel: "Lookbook #4"
+auftraggeber: "RECKLI"
 arbeitsfeld: "Editorial & Leitsystem"
 jahr: 2025
 layout: D2
 titelbild:
-  alt: "Reckli – Titelbild"
+  src: "https://tenten.team/wp-content/uploads/2025/05/TenTenTeam_Reckli_Lookbook_Titelbild.jpg"
+  alt: "Reckli – Lookbook #4"
   format: quer
 bilder:
   - alt: "Reckli – Bild 1"
@@ -27,4 +28,4 @@ credits:
     name: "Ten Ten Team"
 ---
 
-Platzhaltertext für die Case Study Reckli. Texte und Bilder folgen von tenten.team.
+Für RECKLI ist ein Lookbook zur Fabrication-Kollektion entstanden, das Strukturmatrizen als Verbindung von Handwerk und Technik zeigt. Ten Ten Team verantwortete Redaktion, Fotoredaktion, Bildsprache, das dreisprachige Editorial Design (DE/EN/FR), Social-Media-Kampagne, Messepostkarten und Landingpage.

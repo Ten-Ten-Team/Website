@@ -1,13 +1,14 @@
 ---
 typ: case-study
-headline: "Headline Monat der Medienkunst (Platzhalter)"
-titel: "Projekttitel"
-auftraggeber: "Monat der Medienkunst"
+headline: "Fünf Wochenenden Medienkunst in NRW"
+titel: "Peer to Peer"
+auftraggeber: "medienwerk.nrw"
 arbeitsfeld: "Digital"
-jahr: 2025
+jahr: 2023
 layout: D2
 titelbild:
-  alt: "Monat der Medienkunst – Titelbild"
+  src: "https://tenten.team/wp-content/uploads/2024/07/tententeam_monatdermedienkunst_thumbnail.jpg"
+  alt: "Monat der Medienkunst – Peer to Peer"
   format: quer
 bilder:
   - alt: "Monat der Medienkunst – Bild 1"
@@ -25,6 +26,10 @@ bilder:
 credits:
   - rolle: "Konzept & Gestaltung"
     name: "Ten Ten Team"
+  - rolle: "Text"
+    name: "medienwerk.nrw"
+  - rolle: "Website"
+    name: "Liebermann Kiepe Reddemann"
 ---
 
-Platzhaltertext für die Case Study Monat der Medienkunst. Texte und Bilder folgen von tenten.team.
+Im September 2023 lud die Reihe „Peer to Peer“ an fünf Wochenenden in Düsseldorf, Köln, Havixbeck und Essen zu Workshops, Performances, Talks und Spaziergängen ein. Ausgangspunkt waren Projekte aus den Programmen Medienkunstfonds und Medienkunstfellows des Landes NRW. Dokumentiert wurde die Reihe in einem Magazin.

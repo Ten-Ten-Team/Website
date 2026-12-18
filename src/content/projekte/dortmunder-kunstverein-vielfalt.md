@@ -1,6 +1,6 @@
 ---
 typ: case-study
-headline: "Headline Dortmunder Kunstverein (Platzhalter)"
+headline: "Headline Dortmunder Kunstverein "
 titel: "Projekttitel"
 auftraggeber: "Dortmunder Kunstverein"
 arbeitsfeld: "Poster"

@@ -54,10 +54,19 @@ const s = await studio();
   .info-icon { left: 85.94%; display: block; } /* 1237.5 / 1440 */
   .info-nav { position: fixed; z-index: 15; left: 0; right: 0; bottom: 0; }
 
-  .info-overlay { position: fixed; inset: 0; z-index: 40; display: grid; grid-template-rows: 99px 1fr; }
+  .info-overlay { position: fixed; inset: 0; z-index: 40; display: grid; grid-template-rows: 99px 1fr; overflow: hidden; }
   .info-overlay[hidden] { display: none; }
   .abdunklung { background: var(--abdunklung); width: 100%; }
   .panel { background: var(--weiss); overflow-y: auto; }
+
+  /* Bewegung (Figma: Move in von unten, Ease out 350 ms); schließen gegenläufig mit Ease in */
+  .panel { transform: translateY(100%); transition: transform 350ms cubic-bezier(0.42, 0, 1, 1); }
+  .abdunklung { opacity: 0; transition: opacity 350ms cubic-bezier(0.42, 0, 1, 1); }
+  .info-overlay.offen .panel { transform: none; transition-timing-function: cubic-bezier(0, 0, 0.58, 1); }
+  .info-overlay.offen .abdunklung { opacity: 1; transition-timing-function: cubic-bezier(0, 0, 0.58, 1); }
+  @media (prefers-reduced-motion: reduce) {
+    .panel, .abdunklung { transition: none; }
+  }
   .inhalt {
     display: grid; grid-template-columns: 411px minmax(0, 920px); column-gap: 0;
     padding: 34px var(--rand) 40px;
@@ -83,16 +92,30 @@ const s = await studio();
 </style>
 
 <script>
+  import { einblenden, ausblenden } from '../scripts/bewegung';
   const panel = document.getElementById('info-panel')!;
   const oeffner = document.querySelector<HTMLButtonElement>('.info-nav [data-info-toggle]')!;
-  function setze(offen: boolean) {
-    panel.hidden = !offen;
+  let offen = false;
+  let lauf = 0;
+  async function setze(neu: boolean) {
+    if (neu === offen) return;
+    offen = neu;
+    const meinLauf = ++lauf;
     oeffner.setAttribute('aria-expanded', String(offen));
-    document.body.classList.toggle('gesperrt', offen);
-    if (offen) panel.querySelector<HTMLElement>('.panel .leiste')?.focus();
-    else oeffner.focus();
+    if (offen) {
+      panel.hidden = false;
+      document.body.classList.add('gesperrt');
+      einblenden(panel);
+      panel.querySelector<HTMLElement>('.panel .leiste')?.focus({ preventScroll: true });
+    } else {
+      oeffner.focus({ preventScroll: true });
+      await ausblenden(panel, panel.querySelector('.panel'), 350);
+      if (meinLauf !== lauf) return;
+      panel.hidden = true;
+      document.body.classList.remove('gesperrt');
+    }
   }
   document.querySelectorAll('[data-info-toggle]').forEach((b) =>
-    b.addEventListener('click', () => setze(panel.hidden)));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) setze(false); });
+    b.addEventListener('click', () => setze(!offen)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && offen) setze(false); });
 </script>

@@ -46,7 +46,7 @@ const { projekte } = Astro.props;
   .zaehler .pill { background: var(--weiss); border-radius: 100px; }
 
   @media (max-width: 700px) {
-    .slider { height: auto; overflow: visible; background: var(--weiss); padding-top: 52px; padding-bottom: var(--footer-h); }
+    .slider { height: auto; overflow: visible; background: var(--weiss); padding-top: 0; padding-bottom: var(--footer-h); }
     .spur { flex-direction: column; overflow: visible; padding-left: 0; scroll-snap-type: none; }
     .slide, .slide.quer, .slide.hoch, .slide.quadrat { width: 100%; height: auto; }
     .slide.quer { aspect-ratio: 402 / 300; }
@@ -54,8 +54,9 @@ const { projekte } = Astro.props;
     .slide.quadrat { aspect-ratio: 1; }
     .slide:last-child { margin-right: 0; }
     .zaehler {
-      position: fixed; left: auto; right: 10px; bottom: calc(var(--footer-h) + 12px);
-      width: auto; height: auto; flex-direction: column; gap: 6px;
+      /* rechte Kante und Mittelachse bündig mit dem Info-i (28 px, rechts var(--rand)) */
+      position: fixed; left: auto; right: var(--rand); bottom: calc(var(--footer-h) + 12px);
+      width: 28px; height: auto; flex-direction: column; align-items: center; gap: 6px;
     }
     .zaehler button img { transform: rotate(90deg); }
     .zaehler .pill { flex-direction: column; height: auto; padding: 8px 6px; gap: 2px; }
@@ -74,9 +75,12 @@ const { projekte } = Astro.props;
     // Aktuelles Slide: letztes, dessen Anfang die Lesekante passiert hat
     const aktualisiere = () => {
       const m = mobil();
-      const kante = m ? innerHeight * 0.4 : spur.getBoundingClientRect().left + innerWidth * 0.125 + 2;
+      // Mobil: Slide unter der Bildschirmmitte; ganz oben immer das erste, ganz unten das letzte
+      const kante = m ? innerHeight * 0.5 : spur.getBoundingClientRect().left + innerWidth * 0.125 + 2;
       let i = 0;
       slides.forEach((s, k) => { const r = s.getBoundingClientRect(); if ((m ? r.top : r.left) <= kante) i = k; });
+      if (m && scrollY < 10) i = 0;
+      else if (m && innerHeight + scrollY >= document.documentElement.scrollHeight - 2) i = slides.length - 1;
       aktuell = i;
       nr.textContent = String(i + 1);
     };

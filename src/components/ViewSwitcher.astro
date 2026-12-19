@@ -26,8 +26,9 @@ const variante = aktiv === 'tabellarisch' ? 'dunkel' : 'hell';
   .pill { width: 100%; }
   .hell .pill { background: var(--weiss); color: var(--schwarz); }
   .dunkel .pill { background: var(--schwarz); color: var(--weiss); }
-  .pill.aktiv { background: var(--akzent); color: var(--schwarz); }
-  .pill:hover:not(.aktiv) { background: var(--akzent); color: var(--schwarz); }
+  /* Aktiv = rot wie Hover. Selektor muss spezifischer sein als .hell/.dunkel .pill */
+  .view-switcher .pill.aktiv,
+  .view-switcher .pill:hover { background: var(--akzent); color: var(--schwarz); }
 
   @media (max-width: 700px) {
     .view-switcher { top: 12px; left: var(--rand); right: var(--rand); width: auto; flex-direction: row; gap: 6px; }

@@ -84,7 +84,8 @@
   @media (max-width: 700px) {
     .projekt-overlay { grid-template-columns: 1fr; }
     .projekt-overlay .abdunklung { display: none; }
-    .projekt-overlay .schliessen { left: 12px; top: 12px; }
+    .projekt-overlay .schliessen { left: 12px; top: calc(12px + var(--safe-oben)); }
+    .projekt-overlay .seite { padding-bottom: var(--safe-unten); }
     .projekt-overlay .seite { overflow-y: auto; display: block; }
     .projekt-overlay .buehne { height: auto; }
     .projekt-overlay .buehne.a { height: calc(100dvh - 100px); }

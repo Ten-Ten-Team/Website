@@ -33,6 +33,10 @@
   --overlay-streifen: 99px;       /* Abdunklung links neben Projektseite */
   --eckdaten-h: 44px;
   --linie: 0.75px;
+
+  /* iOS Safe Area (viewport-fit=cover): Bilder laufen hinter die Statusleiste */
+  --safe-oben: env(safe-area-inset-top, 0px);
+  --safe-unten: env(safe-area-inset-bottom, 0px);
 }
 
 @media (max-width: 700px) {

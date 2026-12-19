@@ -52,7 +52,7 @@ const s = await studio();
   .leiste > :first-child { left: var(--rand); }
   .mitte { left: 44.19%; }          /* 636 / 1440 */
   .info-icon { left: 85.94%; display: block; } /* 1237.5 / 1440 */
-  .info-nav { position: fixed; z-index: 15; left: 0; right: 0; bottom: 0; }
+  .info-nav { position: fixed; z-index: 15; left: 0; right: 0; bottom: 0; padding-bottom: var(--safe-unten); background: var(--weiss); }
 
   .info-overlay { position: fixed; inset: 0; z-index: 40; display: grid; grid-template-rows: 99px 1fr; overflow: hidden; }
   .info-overlay[hidden] { display: none; }
@@ -84,6 +84,7 @@ const s = await studio();
     .mitte { left: calc(var(--rand) + 7.2em); }
     .info-icon { left: auto; right: var(--rand); }
     .info-overlay { grid-template-rows: 0 1fr; }
+    .panel { padding-top: var(--safe-oben); padding-bottom: var(--safe-unten); }
     .inhalt { grid-template-columns: 1fr; row-gap: 40px; }
     .links { gap: 30px; }
     .auftraggeber { columns: 1; }
